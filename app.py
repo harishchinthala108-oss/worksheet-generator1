@@ -1,4 +1,4 @@
-import streamlit as st
+import pandas as pd
 import random
 
 st.set_page_config(page_title="Worksheet Generator", layout="wide")
@@ -70,25 +70,17 @@ if len(items) >= 2:
             for i in range(0, len(worksheet), columns)
         ]
 
-        html = """
-        <table style='border-collapse:collapse;font-size:28px'>
-        """
+       import pandas as pd
 
-        for row in rows:
-            html += "<tr>"
+rows = [
+    worksheet[i:i + columns]
+    for i in range(0, len(worksheet), columns)
+]
 
-            for cell in row:
-                html += f"""
-                <td style='border:1px solid black;
-                           width:70px;
-                           height:55px;
-                           text-align:center'>
-                {cell}
-                </td>
-                """
+df = pd.DataFrame(rows)
 
-            html += "</tr>"
-
-        html += "</table>"
-
-        st.markdown(html, unsafe_allow_html=True)
+st.dataframe(
+    df,
+    use_container_width=True,
+    hide_index=True
+)
